@@ -8,7 +8,7 @@ export default function Nav({ user, onLogout }) {
         <span className="brand">Report Tracker</span>
         {user ? (
           <>
-            <Link className="left-2" to="/">Dashboard</Link>
+            <Link className="" to="/">Dashboard</Link>
             {user.is_admin ? (
               <>
                 <Link to="/admin">Admin</Link>

@@ -55,10 +55,10 @@ class Report:
         
 
         # Use an earlier date for testing - set to 2024-01-15
-        current_date = datetime(2024, 1, 15)
-        self.current_date_str = current_date.strftime("%Y-%m-%d")
+        self.current_date = datetime(2025, 2, 5)
+        self.current_date_str = self.current_date.strftime("%Y-%m-%d")
         
-        sheet_name = current_date.strftime("%B %d")
+        sheet_name = self.current_date.strftime("%B %d")
 
         if not os.path.exists(self.selected_venue['csv_file_path']):
             raise FileNotFoundError(f"Sheet not found: {self.selected_venue['csv_file_path']}")
@@ -267,7 +267,10 @@ class Report:
         while attempts < max_attempts and not event_fetched:
             key = keys[attempts]
             facility_id_int = int(key)
-            url = f'https://spothero.com/api/v1/facilities/{facility_id_int}/tiered-event-rating-rules/?from_date={self.current_date_str}&to_date={self.current_date_str}&destination_id={self.selected_venue["venue_id"]}&page=1'
+            # Calculate end date by adding 1 day to current_date
+            end_date = self.current_date + timedelta(days=1)
+            end_date_str = end_date.strftime("%Y-%m-%d")
+            url = f'https://spothero.com/api/v1/facilities/{facility_id_int}/tiered-event-rating-rules/?from_date={self.current_date_str}&to_date={end_date_str}&destination_id={self.selected_venue["venue_id"]}&page=1'
             response = fetch_data(url, headers=headers)
 
             if response.status_code == 200:
@@ -417,7 +420,7 @@ class Report:
         # self.save_df_to_worksheet(self.detail_worksheet,self.full_data_df.reset_index())
         
        
-        current_time = current_date.replace(microsecond=0)
+        current_time = self.current_date.replace(microsecond=0)
         formatted_percentage = "{:.2f}".format(percentage)
         # mismatch_str = "\n".join(inventory_mismatch_facilities)
 

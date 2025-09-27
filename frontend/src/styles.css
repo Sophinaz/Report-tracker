@@ -1,0 +1,45 @@
+:root{
+    --accent: #2563eb;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --bg: #f3f4f6;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--bg);
+    color: #111827;
+  }
+  
+  .app { min-height: 100vh; display:flex; flex-direction:column; }
+  .container { width: min(1100px, 95%); margin: 24px auto; }
+  
+  nav.top {
+    background: white;
+    padding: 12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  
+  nav a { color: var(--muted); text-decoration:none; margin-right: 12px; }
+  nav .brand { font-weight:700; color:var(--accent); }
+  
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+  }
+  
+  .form-row { display:flex; gap:8px; margin-bottom:8px; }
+  input[type="text"], input[type="password"]{ padding:8px; border-radius:6px; border:1px solid #e6e7ea; flex:1; }
+  button { padding:8px 12px; border-radius:6px; border:0; cursor:pointer; background:var(--accent); color:white; }
+  .table { width:100%; border-collapse: collapse; }
+  .table th, .table td{ text-align:left; padding:8px; border-bottom:1px solid #eef2f6; }
+  .kv { color: var(--muted); font-size: 0.9em; }
+  .small { font-size:0.9em; color:var(--muted); }
+  
